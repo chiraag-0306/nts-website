@@ -1,1 +1,1 @@
-# NTS_Website
+# nts-website
