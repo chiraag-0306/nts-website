@@ -1,69 +1,579 @@
-import Image from "next/image";
+type ProductIconName = "drives" | "automation" | "switchgear" | "motors" | "sensors" | "spares";
+
+function ProductIcon({ name }: { name: ProductIconName }) {
+  const paths = {
+    drives: <><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1" /></>,
+    automation: <><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M8 8h8M8 12h8M8 16h4M12 2v2M12 20v2M2 12h2M20 12h2" /></>,
+    switchgear: <><path d="M12 2v6M12 16v6M4.9 4.9l4.2 4.2M14.9 14.9l4.2 4.2M2 12h6M16 12h6" /><circle cx="12" cy="12" r="4" /></>,
+    motors: <><path d="M5 7h10a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4H5zM5 7v10M2 10v4M19 9v6M22 9v6" /><path d="M9 10v4M12 10v4" /></>,
+    sensors: <><path d="M12 3a9 9 0 1 0 9 9" /><path d="M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1" /><path d="M21 3v6h-6" /></>,
+    spares: <><path d="m14.7 6.3 3-3a4 4 0 0 0 5 5l-3 3-8.5 8.5a2.1 2.1 0 0 1-3-3z" /><path d="m5 5 4 4M3 3l4 4" /></>,
+  };
+
+  return (
+    <svg aria-hidden="true" className="h-6 w-6" fill="none" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.7" viewBox="0 0 24 24">
+      {paths[name]}
+    </svg>
+  );
+}
 
 export default function Home() {
+  const products = [
+    {
+      icon: "drives" as const,
+      title: "Drives & Motion Control",
+      items: [
+        "AC Drives (VFD) – Complete Range",
+        "DC Drives",
+      ],
+    },
+    {
+      icon: "automation" as const,
+      title: "Automation Systems",
+      items: [
+        "Distributed Control Systems (DCS)",
+        "Programmable Logic Controllers (PLC)",
+        "SCADA and HMI (Human Machine Interface)",
+      ],
+    },
+    {
+      icon: "switchgear" as const,
+      title: "Switchgear & Electrical Components",
+      items: [
+        "ACB, MCCB, MCB, SFU",
+        "MPCB",
+        "Contactors & Overload Relays (Electronic / Thermal)",
+        "Soft Starters",
+        "Manual / Motorized Changeover Switches / ATS",
+        "Pilot Devices: Push Buttons, LEDs, Timers",
+        "Safety Product Range",
+        "Arc Fault Detection Devices",
+        "Surge Protection Devices (SPD) - OVR QuickSafe",
+        "Single Function and Multi-function Meters",
+        "SMPS / Power Supplies – DIN & Panel Mount",
+        "LV products for Renewable & BESS applications",
+      ],
+    },
+    {
+      icon: "motors" as const,
+      title: "Motors & Panels",
+      items: [
+        "LT Induction Motors (IE-2, IE-3, IE-4, IE-5)",
+        "PCC Panels",
+        "MCC Panels",
+        "Drive Panels",
+        "PLC Panels",
+      ],
+    },
+    {
+      icon: "sensors" as const,
+      title: "Field Instruments & Sensors",
+      items: [
+        "Flow Meters (Magnetic & Mass)",
+        "I/P Converters",
+        "Level Transmitters & Indicators",
+        "Pressure Transmitters & Indicators",
+        "Temperature Transmitters & Indicators",
+      ],
+    },
+    {
+      icon: "spares" as const,
+      title: "Spare Parts & Miscellaneous",
+      items: [
+        "Electrical spare items",
+        "Instrumentation spare items",
+      ],
+    },
+  ];
+
+  const industries = [
+    "Manufacturing & Machine OEMs",
+    "Power & Energy",
+    "Distilleries & Ethanol Plants",
+    "Water & Wastewater",
+    "Pharmaceutical Industries",
+    "FMCG & Process Industries",
+    "Textile",
+    "Sugar",
+    "HVAC",
+  ];
+
+  const services = [
+    "Design & Engineering",
+    "Procurement",
+    "Manufacturing",
+    "Supply",
+    "Erection",
+    "Testing",
+    "Commissioning",
+    "Annual Maintenance",
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
+    <main className="min-h-screen bg-white text-gray-900">
+
+      {/* ================= NAVBAR ================= */}
+      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+          <a href="#home" className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-black text-lg font-bold text-white">
+              NTS
+            </div>
+
+            <div>
+              <div className="text-lg font-bold tracking-tight">
+                Naini Tech Solutions
+              </div>
+              <div className="text-xs font-medium text-gray-500">
+                Automation • Drives • Electrical
+              </div>
+            </div>
+          </a>
+
+          <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
+            <a href="#home" className="transition hover:text-gray-500">
+              Home
+            </a>
+            <a href="#products" className="transition hover:text-gray-500">
+              Products
+            </a>
+            <a href="#industries" className="transition hover:text-gray-500">
+              Industries
+            </a>
+            <a href="#services" className="transition hover:text-gray-500">
+              Services
+            </a>
             <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              href="#contact"
+              className="rounded-lg bg-black px-5 py-2.5 text-white transition hover:bg-gray-800"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+              Contact Us
+            </a>
+          </nav>
+        </div>
+      </header>
+
+
+      {/* ================= HERO ================= */}
+      <section
+        id="home"
+        className="relative overflow-hidden bg-black text-white"
+      >
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-2 lg:py-32">
+
+          <div>
+            <div className="mb-6 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-gray-200">
+              <span className="mr-2 h-2 w-2 rounded-full bg-green-400" />
+              Authorised Channel Partner of ABB
+            </div>
+
+            <h1 className="max-w-4xl text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
+              Industrial Automation.
+              <br />
+              <span className="text-gray-400">
+                Engineered for Performance.
+              </span>
+            </h1>
+
+            <p className="mt-7 max-w-2xl text-lg leading-8 text-gray-300">
+              Naini Tech Solutions delivers industrial automation,
+              drives, electrical systems, instrumentation and engineering
+              solutions for modern process industries.
+            </p>
+
+            <div className="mt-9 flex flex-wrap gap-4">
+              <a
+                href="#products"
+                className="rounded-lg bg-white px-6 py-3.5 font-semibold text-black transition hover:bg-gray-200"
+              >
+                Explore Products
+              </a>
+
+              <a
+                href="#contact"
+                className="rounded-lg border border-white/30 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10"
+              >
+                Talk to Our Team
+              </a>
+            </div>
+          </div>
+
+
+          {/* Hero visual */}
+          <div className="hidden lg:block">
+            <div className="relative mx-auto aspect-square max-w-lg">
+
+              <div className="absolute inset-8 rounded-3xl border border-white/10 bg-white/[0.04]" />
+
+              <div className="absolute right-0 top-12 rounded-2xl border border-white/10 bg-white/10 p-6 backdrop-blur">
+                <div className="text-sm text-gray-400">
+                  Automation
+                </div>
+                <div className="mt-1 text-2xl font-bold">
+                  Solutions
+                </div>
+              </div>
+
+              <div className="absolute bottom-12 left-0 rounded-2xl border border-white/10 bg-white/10 p-6 backdrop-blur">
+                <div className="text-sm text-gray-400">
+                  ABB
+                </div>
+                <div className="mt-1 text-2xl font-bold">
+                  Channel Partner
+                </div>
+              </div>
+
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="flex h-48 w-48 items-center justify-center rounded-full border border-white/20 bg-white/5">
+                  <div className="text-center">
+                    <div className="text-5xl font-bold">NTS</div>
+                    <div className="mt-2 text-xs tracking-[0.3em] text-gray-400">
+                      INDUSTRIAL
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* ================= ABB SECTION ================= */}
+      <section className="border-b border-gray-200 bg-gray-50">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 py-12 text-center md:flex-row md:text-left">
+
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
+              Technology Partnership
+            </p>
+
+            <h2 className="mt-2 text-2xl font-bold">
+              Authorised Channel Partner of ABB
+            </h2>
+
+            <p className="mt-2 max-w-2xl text-gray-600">
+              We supply and support a comprehensive range of ABB products
+              for industrial automation and electrical applications.
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-gray-300 bg-white px-8 py-5 text-3xl font-bold tracking-tight shadow-sm">
+            ABB
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* ================= PRODUCTS ================= */}
+      <section id="products" className="bg-white py-24">
+        <div className="mx-auto max-w-7xl px-6">
+
+          <div className="max-w-3xl">
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
+              Our Products
+            </p>
+
+            <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+              Complete Industrial
+              <br />
+              <span className="text-gray-400">
+                Automation Solutions
+              </span>
+            </h2>
+
+            <p className="mt-6 text-lg leading-8 text-gray-600">
+              As an authorised Channel Partner of ABB, Naini Tech Solutions
+              supplies and supports a comprehensive range of ABB products.
+            </p>
+          </div>
+
+
+          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+            {products.map((product) => (
+              <div
+                key={product.title}
+                className="group rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gray-400 hover:shadow-xl"
+              >
+
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gray-100 text-black transition-colors group-hover:bg-black group-hover:text-white">
+                  <ProductIcon name={product.icon} />
+                </div>
+
+                <h3 className="mt-6 text-xl font-bold">
+                  {product.title}
+                </h3>
+
+                <ul className="mt-5 space-y-3">
+                  {product.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex gap-3 text-sm leading-6 text-gray-600"
+                    >
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+              </div>
+            ))}
+
+          </div>
+        </div>
+      </section>
+
+
+      {/* ================= INDUSTRIES ================= */}
+      <section
+        id="industries"
+        className="bg-gray-50 py-24"
+      >
+        <div className="mx-auto max-w-7xl px-6">
+
+          <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
+
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
+                Industries We Serve
+              </p>
+
+              <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+                Built for demanding
+                <br />
+                <span className="text-gray-400">
+                  industrial environments.
+                </span>
+              </h2>
+
+              <p className="mt-6 text-lg leading-8 text-gray-600">
+                Our products and engineering capabilities support
+                customers across a wide range of industries and
+                process applications.
+              </p>
+            </div>
+
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {industries.map((industry) => (
+                <div
+                  key={industry}
+                  className="rounded-xl border border-gray-200 bg-white px-5 py-4 font-medium shadow-sm"
+                >
+                  {industry}
+                </div>
+              ))}
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* ================= SERVICES ================= */}
+      <section id="services" className="bg-black py-24 text-white">
+        <div className="mx-auto max-w-7xl px-6">
+
+          <div className="grid gap-16 lg:grid-cols-2">
+
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
+                Engineering & Services
+              </p>
+
+              <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+                From design to
+                <br />
+                <span className="text-gray-500">
+                  commissioning.
+                </span>
+              </h2>
+
+              <p className="mt-6 max-w-xl text-lg leading-8 text-gray-400">
+                We are associated with design, engineering, procurement,
+                manufacturing, supply, erection, testing, commissioning
+                and annual maintenance of automation products and process
+                instrumentation.
+              </p>
+            </div>
+
+
+            <div className="grid grid-cols-2 gap-4">
+              {services.map((service, index) => (
+                <div
+                  key={service}
+                  className="rounded-xl border border-white/10 bg-white/[0.04] p-5 transition hover:bg-white/[0.08]"
+                >
+                  <div className="text-sm text-gray-500">
+                    0{index + 1}
+                  </div>
+
+                  <div className="mt-2 font-semibold">
+                    {service}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+          </div>
+
+
+          {/* Applications */}
+          <div className="mt-20 border-t border-white/10 pt-12">
+
+            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
+              Key Applications
+            </p>
+
+            <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+
+              {[
+                "Energy Management Systems",
+                "Automation of Process Lines, Boilers & Cranes",
+                "ETP / STP / WTP / DM Water Plant Automation",
+                "Repair, Services & Annual Maintenance Contracts",
+              ].map((application) => (
+                <div
+                  key={application}
+                  className="rounded-xl border border-white/10 p-5 text-gray-300"
+                >
+                  {application}
+                </div>
+              ))}
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+
+      {/* ================= CONTACT CTA ================= */}
+      <section id="contact" className="bg-white py-24">
+        <div className="mx-auto max-w-5xl px-6 text-center">
+
+          <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
+            Get in Touch
           </p>
+
+          <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">
+            Let's build the right
+            <br />
+            <span className="text-gray-400">
+              industrial solution.
+            </span>
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600">
+            Looking for automation products, electrical equipment,
+            instrumentation or engineering support? Get in touch
+            with the Naini Tech Solutions team.
+          </p>
+
+          <div className="mt-9 flex flex-wrap justify-center gap-4">
+
+            <a
+              href="mailto:info@nainitechsolutions.com"
+              className="rounded-lg bg-black px-7 py-3.5 font-semibold text-white transition hover:bg-gray-800"
+            >
+              Email Us
+            </a>
+
+            <a
+              href="#products"
+              className="rounded-lg border border-gray-300 px-7 py-3.5 font-semibold transition hover:bg-gray-100"
+            >
+              View Products
+            </a>
+
+          </div>
+
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+
+      {/* ================= FOOTER ================= */}
+      <footer className="border-t border-gray-800 bg-black text-white">
+
+        <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
+
+          <div>
+            <div className="text-xl font-bold">
+              Naini Tech Solutions
+            </div>
+
+            <p className="mt-4 max-w-sm text-sm leading-6 text-gray-400">
+              Industrial automation, electrical systems,
+              drives, instrumentation and engineering solutions.
+            </p>
+          </div>
+
+
+          <div>
+            <div className="font-semibold">
+              Quick Links
+            </div>
+
+            <div className="mt-4 space-y-3 text-sm text-gray-400">
+              <a href="#home" className="block hover:text-white">
+                Home
+              </a>
+
+              <a href="#products" className="block hover:text-white">
+                Products
+              </a>
+
+              <a href="#industries" className="block hover:text-white">
+                Industries
+              </a>
+
+              <a href="#services" className="block hover:text-white">
+                Services
+              </a>
+            </div>
+          </div>
+
+
+          <div>
+            <div className="font-semibold">
+              Contact
+            </div>
+
+            <div className="mt-4 space-y-3 text-sm text-gray-400">
+              <a
+                href="mailto:info@nainitechsolutions.com"
+                className="block hover:text-white"
+              >
+                info@nainitechsolutions.com
+              </a>
+
+              <a
+                href="#contact"
+                className="block hover:text-white"
+              >
+                Contact Naini Tech Solutions
+              </a>
+            </div>
+          </div>
+
         </div>
-      </main>
-    </div>
+
+
+        <div className="border-t border-white/10">
+          <div className="mx-auto max-w-7xl px-6 py-6 text-sm text-gray-500">
+            © {new Date().getFullYear()} Naini Tech Solutions. All rights reserved.
+          </div>
+        </div>
+
+      </footer>
+
+    </main>
   );
 }
