@@ -270,233 +270,492 @@ export default function Home() {
 
 
       {/* ================= PRODUCTS ================= */}
-      <section id="products" className="bg-white py-24">
-        <div className="mx-auto max-w-7xl px-6">
+<section id="products" className="bg-white py-24">
+  <div className="mx-auto max-w-7xl px-6">
 
-          <div className="max-w-3xl">
-            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
-              Our Products
-            </p>
+    {/* Section Header */}
+    <div className="max-w-3xl">
+      <p className="text-sm font-semibold uppercase tracking-[0.2em] text-gray-500">
+        Our Products
+      </p>
 
-            <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-              Complete Industrial
-              <br />
-              <span className="text-gray-400">
-                Automation Solutions
-              </span>
-            </h2>
+      <h2 className="mt-4 text-4xl font-bold tracking-tight text-gray-950 sm:text-5xl">
+        Complete Industrial
+        <br />
+        <span className="text-gray-400">
+          Automation Solutions
+        </span>
+      </h2>
 
-            <p className="mt-6 text-lg leading-8 text-gray-600">
-              As an authorised Channel Partner of ABB, Naini Tech Solutions
-              supplies and supports a comprehensive range of ABB products.
-            </p>
+      <p className="mt-6 max-w-2xl text-lg leading-8 text-gray-600">
+        As an authorised Channel Partner of ABB, Naini Tech Solutions
+        supplies and supports a comprehensive range of ABB products
+        for industrial automation and electrical applications.
+      </p>
+    </div>
+
+
+    {/* Product Cards */}
+    <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+
+      {products.map((product, index) => (
+        <div
+          key={product.title}
+          className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white p-7 transition-all duration-300 hover:-translate-y-1 hover:border-gray-400 hover:shadow-2xl"
+        >
+
+          {/* Card Number */}
+          <div className="absolute right-6 top-5 text-xs font-semibold tracking-widest text-gray-300">
+            {String(index + 1).padStart(2, "0")}
           </div>
 
 
-          <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {/* Icon */}
+          <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-gray-100 text-gray-900 transition-all duration-300 group-hover:bg-black group-hover:text-white">
+            <ProductIcon name={product.icon} />
+          </div>
 
-            {products.map((product) => (
-              <div
-                key={product.title}
-                className="group rounded-2xl border border-gray-200 bg-white p-7 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gray-400 hover:shadow-xl"
+
+          {/* Title */}
+          <h3 className="mt-7 max-w-[85%] text-xl font-bold leading-7 text-gray-950">
+            {product.title}
+          </h3>
+
+
+          {/* Divider */}
+          <div className="mt-5 h-px w-full bg-gray-100 transition-colors duration-300 group-hover:bg-gray-300" />
+
+
+          {/* Products */}
+          <ul className="mt-5 space-y-3.5">
+            {product.items.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 text-sm leading-6 text-gray-600"
               >
+                <span className="mt-[9px] h-1.5 w-1.5 shrink-0 rounded-full bg-gray-900 transition-transform duration-300 group-hover:scale-125" />
 
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gray-100 text-black transition-colors group-hover:bg-black group-hover:text-white">
-                  <ProductIcon name={product.icon} />
-                </div>
-
-                <h3 className="mt-6 text-xl font-bold">
-                  {product.title}
-                </h3>
-
-                <ul className="mt-5 space-y-3">
-                  {product.items.map((item) => (
-                    <li
-                      key={item}
-                      className="flex gap-3 text-sm leading-6 text-gray-600"
-                    >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-black" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-              </div>
-            ))}
-
-          </div>
-        </div>
-      </section>
-
-
-      {/* ================= INDUSTRIES ================= */}
-      <section
-        id="industries"
-        className="bg-gray-50 py-24"
-      >
-        <div className="mx-auto max-w-7xl px-6">
-
-          <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
-
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
-                Industries We Serve
-              </p>
-
-              <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-                Built for demanding
-                <br />
-                <span className="text-gray-400">
-                  industrial environments.
+                <span>
+                  {item}
                 </span>
-              </h2>
-
-              <p className="mt-6 text-lg leading-8 text-gray-600">
-                Our products and engineering capabilities support
-                customers across a wide range of industries and
-                process applications.
-              </p>
-            </div>
+              </li>
+            ))}
+          </ul>
 
 
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {industries.map((industry) => (
-                <div
-                  key={industry}
-                  className="rounded-xl border border-gray-200 bg-white px-5 py-4 font-medium shadow-sm"
-                >
-                  {industry}
-                </div>
-              ))}
-            </div>
-
-          </div>
+          {/* Bottom Accent */}
+          <div className="absolute bottom-0 left-0 h-1 w-0 bg-black transition-all duration-300 group-hover:w-full" />
 
         </div>
-      </section>
+      ))}
+
+    </div>
+
+  </div>
+</section>
+
+
+{/* ================= INDUSTRIES ================= */}
+<section
+  id="industries"
+  className="bg-gray-50 py-24"
+>
+  <div className="mx-auto max-w-7xl px-6">
+
+    <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
+
+      {/* Left Content */}
+      <div>
+        <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
+          Industries We Serve
+        </p>
+
+        <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+          Built for demanding
+          <br />
+          <span className="text-gray-400">
+            industrial environments.
+          </span>
+        </h2>
+
+        <p className="mt-6 max-w-xl text-lg leading-8 text-gray-600">
+          Our products and engineering capabilities support
+          customers across a wide range of industries and
+          process applications.
+        </p>
+
+        <div className="mt-8 h-px w-24 bg-black" />
+
+        <p className="mt-6 max-w-xl text-sm leading-6 text-gray-500">
+          From manufacturing and energy to water treatment,
+          pharmaceuticals and process industries, we provide
+          reliable automation, electrical and instrumentation
+          solutions for demanding applications.
+        </p>
+      </div>
+
+      {/* Industry Grid */}
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+
+        {industries.map((industry, index) => (
+          <div
+            key={industry}
+            className="group flex items-center justify-between rounded-xl border border-gray-200 bg-white px-5 py-5 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-gray-400 hover:shadow-lg"
+          >
+            <div className="flex items-center gap-4">
+              <span className="text-xs font-semibold text-gray-300">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+
+              <span className="font-medium text-gray-800 transition-colors group-hover:text-black">
+                {industry}
+              </span>
+            </div>
+
+            <span className="text-gray-300 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-black">
+              →
+            </span>
+          </div>
+        ))}
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
 
       {/* ================= SERVICES ================= */}
-      <section id="services" className="bg-black py-24 text-white">
-        <div className="mx-auto max-w-7xl px-6">
+<section
+  id="services"
+  className="bg-black py-24 text-white"
+>
+  <div className="mx-auto max-w-7xl px-6">
 
-          <div className="grid gap-16 lg:grid-cols-2">
+    {/* Section Header */}
+    <div className="max-w-3xl">
+      <p className="text-sm font-semibold uppercase tracking-widest text-gray-400">
+        Our Services
+      </p>
 
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
-                Engineering & Services
-              </p>
+      <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+        Engineering solutions
+        <br />
+        <span className="text-gray-500">
+          from concept to commissioning.
+        </span>
+      </h2>
 
-              <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
-                From design to
-                <br />
-                <span className="text-gray-500">
-                  commissioning.
-                </span>
-              </h2>
-
-              <p className="mt-6 max-w-xl text-lg leading-8 text-gray-400">
-                We are associated with design, engineering, procurement,
-                manufacturing, supply, erection, testing, commissioning
-                and annual maintenance of automation products and process
-                instrumentation.
-              </p>
-            </div>
-
-
-            <div className="grid grid-cols-2 gap-4">
-              {services.map((service, index) => (
-                <div
-                  key={service}
-                  className="rounded-xl border border-white/10 bg-white/[0.04] p-5 transition hover:bg-white/[0.08]"
-                >
-                  <div className="text-sm text-gray-500">
-                    0{index + 1}
-                  </div>
-
-                  <div className="mt-2 font-semibold">
-                    {service}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-          </div>
+      <p className="mt-6 text-lg leading-8 text-gray-400">
+        We support industrial projects across the complete lifecycle —
+        from design and engineering through procurement, manufacturing,
+        installation, commissioning and maintenance.
+      </p>
+    </div>
 
 
-          {/* Applications */}
-          <div className="mt-20 border-t border-white/10 pt-12">
+    {/* Service Process */}
+    <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-3">
 
-            <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
-              Key Applications
+      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+        <p className="text-sm font-semibold text-gray-500">
+          01
+        </p>
+
+        <h3 className="mt-8 text-xl font-bold">
+          Design & Engineering
+        </h3>
+
+        <p className="mt-4 text-sm leading-6 text-gray-400">
+          Engineering and design support for automation,
+          electrical and instrumentation applications.
+        </p>
+      </div>
+
+
+      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+        <p className="text-sm font-semibold text-gray-500">
+          02
+        </p>
+
+        <h3 className="mt-8 text-xl font-bold">
+          Procurement & Supply
+        </h3>
+
+        <p className="mt-4 text-sm leading-6 text-gray-400">
+          Procurement and supply of automation, drives,
+          electrical and process instrumentation products.
+        </p>
+      </div>
+
+
+      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+        <p className="text-sm font-semibold text-gray-500">
+          03
+        </p>
+
+        <h3 className="mt-8 text-xl font-bold">
+          Manufacturing
+        </h3>
+
+        <p className="mt-4 text-sm leading-6 text-gray-400">
+          Manufacturing and assembly of industrial panels
+          and automation systems for process applications.
+        </p>
+      </div>
+
+
+      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+        <p className="text-sm font-semibold text-gray-500">
+          04
+        </p>
+
+        <h3 className="mt-8 text-xl font-bold">
+          Erection & Installation
+        </h3>
+
+        <p className="mt-4 text-sm leading-6 text-gray-400">
+          On-site erection and installation support for
+          industrial automation and electrical systems.
+        </p>
+      </div>
+
+
+      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+        <p className="text-sm font-semibold text-gray-500">
+          05
+        </p>
+
+        <h3 className="mt-8 text-xl font-bold">
+          Testing & Commissioning
+        </h3>
+
+        <p className="mt-4 text-sm leading-6 text-gray-400">
+          Testing, commissioning and start-up support for
+          automation and process control systems.
+        </p>
+      </div>
+
+
+      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+        <p className="text-sm font-semibold text-gray-500">
+          06
+        </p>
+
+        <h3 className="mt-8 text-xl font-bold">
+          Repair, Services & AMC
+        </h3>
+
+        <p className="mt-4 text-sm leading-6 text-gray-400">
+          Repair services, technical support and annual
+          maintenance contracts for industrial systems.
+        </p>
+      </div>
+
+    </div>
+
+
+    {/* Applications */}
+    <div className="mt-20 border-t border-white/10 pt-12">
+
+      <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
+        Key Applications
+      </p>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+
+        <div className="rounded-xl border border-white/10 px-5 py-5 transition hover:border-white/30">
+          <p className="font-medium">
+            Energy Management Systems
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 px-5 py-5 transition hover:border-white/30">
+          <p className="font-medium">
+            Process Line Automation
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 px-5 py-5 transition hover:border-white/30">
+          <p className="font-medium">
+            Boiler & Crane Automation
+          </p>
+        </div>
+
+        <div className="rounded-xl border border-white/10 px-5 py-5 transition hover:border-white/30">
+          <p className="font-medium">
+            ETP / STP / WTP / DM Water
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+      {/* ================= CONTACT ================= */}
+<section
+  id="contact"
+  className="bg-black py-24 text-white"
+>
+  <div className="mx-auto max-w-7xl px-6">
+
+    <div className="grid gap-16 lg:grid-cols-2 lg:items-start">
+
+      {/* Left Content */}
+      <div>
+        <p className="text-sm font-semibold uppercase tracking-widest text-gray-400">
+          Get In Touch
+        </p>
+
+        <h2 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
+          Let's build something
+          <br />
+          <span className="text-gray-500">
+            better together.
+          </span>
+        </h2>
+
+        <p className="mt-6 max-w-xl text-lg leading-8 text-gray-300">
+          Have a requirement for automation, drives, electrical
+          systems or process instrumentation? Talk to our team
+          about your next industrial project.
+        </p>
+
+        <div className="mt-12 space-y-8">
+
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
+              Company
             </p>
 
-            <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            <p className="mt-2 text-xl font-semibold text-white">
+              Naini Tech Solutions
+            </p>
+          </div>
 
-              {[
-                "Energy Management Systems",
-                "Automation of Process Lines, Boilers & Cranes",
-                "ETP / STP / WTP / DM Water Plant Automation",
-                "Repair, Services & Annual Maintenance Contracts",
-              ].map((application) => (
-                <div
-                  key={application}
-                  className="rounded-xl border border-white/10 p-5 text-gray-300"
-                >
-                  {application}
-                </div>
-              ))}
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-gray-500">
+              Expertise
+            </p>
 
+            <p className="mt-2 text-gray-300">
+              Automation • Drives • Electrical • Instrumentation
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+
+      {/* Contact Form */}
+      <div className="rounded-2xl border border-white/10 bg-white p-8 text-black shadow-2xl sm:p-10">
+
+        <p className="text-xl font-bold">
+          Send us an enquiry
+        </p>
+
+        <p className="mt-2 text-sm leading-6 text-gray-500">
+          Tell us a little about your requirement and our team
+          can get back to you.
+        </p>
+
+        <form className="mt-8 space-y-5">
+
+          <div>
+            <label
+              htmlFor="name"
+              className="text-sm font-medium text-gray-700"
+            >
+              Name
+            </label>
+
+            <input
+              id="name"
+              name="name"
+              type="text"
+              placeholder="Your name"
+              className="mt-2 w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-black focus:bg-white"
+            />
+          </div>
+
+
+          <div className="grid gap-5 sm:grid-cols-2">
+
+            <div>
+              <label
+                htmlFor="email"
+                className="text-sm font-medium text-gray-700"
+              >
+                Email
+              </label>
+
+              <input
+                id="email"
+                name="email"
+                type="email"
+                placeholder="you@company.com"
+                className="mt-2 w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-black focus:bg-white"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="phone"
+                className="text-sm font-medium text-gray-700"
+              >
+                Phone
+              </label>
+
+              <input
+                id="phone"
+                name="phone"
+                type="tel"
+                placeholder="Your phone number"
+                className="mt-2 w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-black focus:bg-white"
+              />
             </div>
 
           </div>
 
-        </div>
-      </section>
 
-
-      {/* ================= CONTACT CTA ================= */}
-      <section id="contact" className="bg-white py-24">
-        <div className="mx-auto max-w-5xl px-6 text-center">
-
-          <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
-            Get in Touch
-          </p>
-
-          <h2 className="mt-3 text-4xl font-bold tracking-tight sm:text-6xl">
-            Let's build the right
-            <br />
-            <span className="text-gray-400">
-              industrial solution.
-            </span>
-          </h2>
-
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-600">
-            Looking for automation products, electrical equipment,
-            instrumentation or engineering support? Get in touch
-            with the Naini Tech Solutions team.
-          </p>
-
-          <div className="mt-9 flex flex-wrap justify-center gap-4">
-
-            <a
-              href="mailto:info@nainitechsolutions.com"
-              className="rounded-lg bg-black px-7 py-3.5 font-semibold text-white transition hover:bg-gray-800"
+          <div>
+            <label
+              htmlFor="requirement"
+              className="text-sm font-medium text-gray-700"
             >
-              Email Us
-            </a>
+              Requirement
+            </label>
 
-            <a
-              href="#products"
-              className="rounded-lg border border-gray-300 px-7 py-3.5 font-semibold transition hover:bg-gray-100"
-            >
-              View Products
-            </a>
-
+            <textarea
+              id="requirement"
+              name="requirement"
+              rows={5}
+              placeholder="Tell us about your requirement..."
+              className="mt-2 w-full resize-none rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-black focus:bg-white"
+            />
           </div>
 
-        </div>
-      </section>
+
+          <button
+            type="submit"
+            className="w-full rounded-lg bg-black px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-gray-800"
+          >
+            Send Enquiry
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
 
 
       {/* ================= FOOTER ================= */}
