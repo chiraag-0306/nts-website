@@ -2,21 +2,30 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #18201d;
+
+  /* NTS Brand Colours */
+  --nts-green: #006946;
+  --nts-dark-green: #004d36;
+  --nts-deep: #00352A;
+  --nts-light-green: #f2f8f5;
+  --nts-grey: #f5f6f6;
+  --nts-text: #4b5563;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  --color-nts-green: var(--nts-green);
+  --color-nts-dark-green: var(--nts-dark-green);
+  --color-nts-deep: var(--nts-deep);
+  --color-nts-light-green: var(--nts-light-green);
+  --color-nts-grey: var(--nts-grey);
+  --color-nts-text: var(--nts-text);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {

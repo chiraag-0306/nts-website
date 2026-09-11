@@ -113,40 +113,42 @@ export default function Home() {
     <main className="min-h-screen bg-white text-gray-900">
 
       {/* ================= NAVBAR ================= */}
-      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/95 backdrop-blur">
+      <header className="sticky top-0 z-50 border-b border-white/80 bg-white/95 backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
 
           <a href="#home" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-black text-lg font-bold text-white">
-              NTS
-            </div>
+            <img
+  src="/thumbnailbgless.png"
+  alt="Naini Tech Solutions"
+  className="h-12 w-auto object-contain"
+/>
 
             <div>
               <div className="text-lg font-bold tracking-tight">
                 Naini Tech Solutions
               </div>
-              <div className="text-xs font-medium text-gray-500">
+              <div className="text-xs font-medium text-nts-green">
                 Automation • Drives • Electrical
               </div>
             </div>
           </a>
 
           <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
-            <a href="#home" className="transition hover:text-gray-500">
+            <a href="#home" className="transition hover:text-nts-green">
               Home
             </a>
-            <a href="#products" className="transition hover:text-gray-500">
+            <a href="#products" className="transition hover:text-nts-green">
               Products
             </a>
-            <a href="#industries" className="transition hover:text-gray-500">
+            <a href="#industries" className="transition hover:text-nts-green">
               Industries
             </a>
-            <a href="#services" className="transition hover:text-gray-500">
+            <a href="#services" className="transition hover:text-nts-green">
               Services
             </a>
             <a
               href="#contact"
-              className="rounded-lg bg-black px-5 py-2.5 text-white transition hover:bg-gray-800"
+              className="rounded-lg bg-black px-5 py-2.5 text-white transition hover:bg-nts-dark-green"
             >
               Contact Us
             </a>
@@ -155,91 +157,141 @@ export default function Home() {
       </header>
 
 
-      {/* ================= HERO ================= */}
-      <section
-        id="home"
-        className="relative overflow-hidden bg-black text-white"
-      >
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-24 lg:grid-cols-2 lg:py-32">
+{/* ================= HERO ================= */}
+<section
+  id="home"
+  className="relative overflow-hidden bg-nts-deep text-white"
+>
+  {/* Subtle technical background */}
+  <div className="pointer-events-none absolute inset-0 opacity-[0.08]">
+    <div
+      className="absolute inset-0"
+      style={{
+        backgroundImage:
+          "linear-gradient(rgba(255,255,255,0.25) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.25) 1px, transparent 1px)",
+        backgroundSize: "48px 48px",
+      }}
+    />
+  </div>
 
-          <div>
-            <div className="mb-6 inline-flex items-center rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm text-gray-200">
-              <span className="mr-2 h-2 w-2 rounded-full bg-green-400" />
-              Authorised Channel Partner of ABB
-            </div>
+  <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 py-24 lg:grid-cols-2 lg:py-32">
 
-            <h1 className="max-w-4xl text-5xl font-bold leading-tight tracking-tight sm:text-6xl lg:text-7xl">
-              Industrial Automation.
-              <br />
-              <span className="text-gray-400">
-                Engineered for Performance.
-              </span>
-            </h1>
+    {/* ================= LEFT CONTENT ================= */}
+    <div>
+      <div className="mb-7 inline-flex items-center rounded-full border border-white/15 bg-white/[0.06] px-4 py-2 text-sm text-gray-300">
+        <span className="mr-2 h-2 w-2 rounded-full bg-nts-green" />
+        Authorised Channel Partner of ABB
+      </div>
 
-            <p className="mt-7 max-w-2xl text-lg leading-8 text-gray-300">
-              Naini Tech Solutions delivers industrial automation,
-              drives, electrical systems, instrumentation and engineering
-              solutions for modern process industries.
-            </p>
+      <h1 className="max-w-4xl text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">
+        Industrial Automation.
+        <br />
+        <span className="text-[#8FB9AA]">
+          Engineered for Performance.
+        </span>
+      </h1>
 
-            <div className="mt-9 flex flex-wrap gap-4">
-              <a
-                href="#products"
-                className="rounded-lg bg-white px-6 py-3.5 font-semibold text-black transition hover:bg-gray-200"
-              >
-                Explore Products
-              </a>
+      <p className="mt-7 max-w-2xl text-lg leading-8 text-gray-300">
+        Naini Tech Solutions delivers industrial automation,
+        drives, electrical systems, instrumentation and engineering
+        solutions for modern process industries.
+      </p>
 
-              <a
-                href="#contact"
-                className="rounded-lg border border-white/30 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10"
-              >
-                Talk to Our Team
-              </a>
-            </div>
+      <div className="mt-9 flex flex-wrap gap-4">
+        <a
+          href="#products"
+          className="rounded-lg bg-white px-6 py-3.5 font-semibold text-black transition duration-300 hover:-translate-y-0.5 hover:bg-gray-200"
+        >
+          Explore Products
+        </a>
+
+        <a
+          href="#contact"
+          className="rounded-lg border border-white/20 px-6 py-3.5 font-semibold text-white transition duration-300 hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/10"
+        >
+          Talk to Our Team
+        </a>
+      </div>
+
+      {/* Small credibility line */}
+      <div className="mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/10 pt-6 text-sm text-gray-500">
+        <span>Automation</span>
+        <span>Drives & Motion</span>
+        <span>Electrical</span>
+        <span>Instrumentation</span>
+      </div>
+    </div>
+
+    {/* ================= HERO VISUAL ================= */}
+    <div className="hidden lg:block">
+      <div className="relative mx-auto aspect-square max-w-xl">
+
+        {/* Outer technical frame */}
+        <div className="absolute inset-8 rounded-[2rem] border border-white/10" />
+
+        {/* Inner frame */}
+        <div className="absolute inset-20 rounded-[1.5rem] border border-white/10 bg-white/[0.025]" />
+
+        {/* Top right information card */}
+        <div className="absolute right-0 top-10 w-52 rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md">
+          <div className="text-xs font-semibold uppercase tracking-widest text-gray-500">
+            Capability
           </div>
 
-
-          {/* Hero visual */}
-          <div className="hidden lg:block">
-            <div className="relative mx-auto aspect-square max-w-lg">
-
-              <div className="absolute inset-8 rounded-3xl border border-white/10 bg-white/[0.04]" />
-
-              <div className="absolute right-0 top-12 rounded-2xl border border-white/10 bg-white/10 p-6 backdrop-blur">
-                <div className="text-sm text-gray-400">
-                  Automation
-                </div>
-                <div className="mt-1 text-2xl font-bold">
-                  Solutions
-                </div>
-              </div>
-
-              <div className="absolute bottom-12 left-0 rounded-2xl border border-white/10 bg-white/10 p-6 backdrop-blur">
-                <div className="text-sm text-gray-400">
-                  ABB
-                </div>
-                <div className="mt-1 text-2xl font-bold">
-                  Channel Partner
-                </div>
-              </div>
-
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="flex h-48 w-48 items-center justify-center rounded-full border border-white/20 bg-white/5">
-                  <div className="text-center">
-                    <div className="text-5xl font-bold">NTS</div>
-                    <div className="mt-2 text-xs tracking-[0.3em] text-gray-400">
-                      INDUSTRIAL
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
+          <div className="mt-3 text-xl font-bold">
+            Automation
           </div>
 
+          <div className="mt-1 text-sm text-gray-400">
+            Systems & Solutions
+          </div>
         </div>
-      </section>
+
+        {/* Bottom left information card */}
+        <div className="absolute bottom-10 left-0 w-52 rounded-2xl border border-white/10 bg-white/[0.06] p-6 backdrop-blur-md">
+          <div className="text-xs font-semibold uppercase tracking-widest text-gray-500">
+            Partnership
+          </div>
+
+          <div className="mt-3 text-xl font-bold">
+            ABB
+          </div>
+
+          <div className="mt-1 text-sm text-gray-400">
+            Channel Partner
+          </div>
+        </div>
+
+        {/* Center NTS mark */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="relative flex h-56 w-56 items-center justify-center rounded-full border border-white/20 bg-white/[0.04] shadow-2xl">
+
+            {/* Ring */}
+            <div className="absolute inset-5 rounded-full border border-white/10" />
+
+            <div className="relative text-center">
+              <div className="text-6xl font-bold tracking-tight">
+                NTS
+              </div>
+
+              <div className="mt-2 text-[10px] font-semibold tracking-[0.4em] text-gray-500">
+                INDUSTRIAL
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Technical corner markers */}
+        <div className="absolute left-14 top-14 h-3 w-3 border-l border-t border-white/30" />
+        <div className="absolute right-14 top-14 h-3 w-3 border-r border-t border-white/30" />
+        <div className="absolute bottom-14 left-14 h-3 w-3 border-b border-l border-white/30" />
+        <div className="absolute bottom-14 right-14 h-3 w-3 border-b border-r border-white/30" />
+
+      </div>
+    </div>
+
+  </div>
+</section>
 
 
       {/* ================= ABB SECTION ================= */}
@@ -679,6 +731,7 @@ export default function Home() {
               name="name"
               type="text"
               placeholder="Your name"
+              required
               className="mt-2 w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-black focus:bg-white"
             />
           </div>
@@ -699,6 +752,7 @@ export default function Home() {
                 name="email"
                 type="email"
                 placeholder="you@company.com"
+                required
                 className="mt-2 w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-black focus:bg-white"
               />
             </div>
@@ -716,6 +770,7 @@ export default function Home() {
                 name="phone"
                 type="tel"
                 placeholder="Your phone number"
+                required
                 className="mt-2 w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-black focus:bg-white"
               />
             </div>
@@ -736,6 +791,7 @@ export default function Home() {
               name="requirement"
               rows={5}
               placeholder="Tell us about your requirement..."
+              required
               className="mt-2 w-full resize-none rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-black focus:bg-white"
             />
           </div>
