@@ -547,7 +547,7 @@ export default function Home() {
       {/* ================= SERVICES ================= */}
 <section
   id="services"
-  className="bg-black py-24 text-white"
+  className="bg-nts-deep py-24 text-white"
 >
   <div className="mx-auto max-w-7xl px-6">
 
@@ -576,7 +576,7 @@ export default function Home() {
     {/* Service Process */}
     <div className="mt-16 grid gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 md:grid-cols-2 lg:grid-cols-3">
 
-      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+      <div className="group bg-nts-deep p-8 transition duration-300 hover:bg-white/[0.04]">
         <p className="text-sm font-semibold text-gray-500">
           01
         </p>
@@ -592,7 +592,7 @@ export default function Home() {
       </div>
 
 
-      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+      <div className="group bg-nts-deep p-8 transition duration-300 hover:bg-white/[0.04]">
         <p className="text-sm font-semibold text-gray-500">
           02
         </p>
@@ -608,7 +608,7 @@ export default function Home() {
       </div>
 
 
-      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+      <div className="group bg-nts-deep p-8 transition duration-300 hover:bg-white/[0.04]">
         <p className="text-sm font-semibold text-gray-500">
           03
         </p>
@@ -624,7 +624,7 @@ export default function Home() {
       </div>
 
 
-      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+      <div className="group bg-nts-deep p-8 transition duration-300 hover:bg-white/[0.04]">
         <p className="text-sm font-semibold text-gray-500">
           04
         </p>
@@ -640,7 +640,7 @@ export default function Home() {
       </div>
 
 
-      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+      <div className="group bg-nts-deep p-8 transition duration-300 hover:bg-white/[0.04]">
         <p className="text-sm font-semibold text-gray-500">
           05
         </p>
@@ -656,7 +656,7 @@ export default function Home() {
       </div>
 
 
-      <div className="group bg-black p-8 transition duration-300 hover:bg-white/[0.04]">
+      <div className="group bg-nts-deep p-8 transition duration-300 hover:bg-white/[0.04]">
         <p className="text-sm font-semibold text-gray-500">
           06
         </p>
@@ -683,25 +683,25 @@ export default function Home() {
 
       <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 
-        <div className="rounded-xl border border-white/10 px-5 py-5 transition hover:border-white/30">
+        <div className="rounded-xl border border-white/15 bg-white/[0.04] px-5 py-5 transition hover:border-white/30 hover:bg-white/[0.08]">
           <p className="font-medium">
             Energy Management Systems
           </p>
         </div>
 
-        <div className="rounded-xl border border-white/10 px-5 py-5 transition hover:border-white/30">
+        <div className="rounded-xl border border-white/15 bg-white/[0.04] px-5 py-5 transition hover:border-white/30 hover:bg-white/[0.08]">
           <p className="font-medium">
             Process Line Automation
           </p>
         </div>
 
-        <div className="rounded-xl border border-white/10 px-5 py-5 transition hover:border-white/30">
+        <div className="rounded-xl border border-white/15 bg-white/[0.04] px-5 py-5 transition hover:border-white/30 hover:bg-white/[0.08]">
           <p className="font-medium">
             Boiler & Crane Automation
           </p>
         </div>
 
-        <div className="rounded-xl border border-white/10 px-5 py-5 transition hover:border-white/30">
+        <div className="rounded-xl border border-white/15 bg-white/[0.04] px-5 py-5 transition hover:border-white/30 hover:bg-white/[0.08]">
           <p className="font-medium">
             ETP / STP / WTP / DM Water
           </p>
@@ -896,7 +896,7 @@ export default function Home() {
 
 
       {/* ================= FOOTER ================= */}
-      <footer className="border-t border-gray-800 bg-black text-white">
+      <footer className="border-t border-white/10 bg-nts-deep text-white">
 
         <div className="mx-auto grid max-w-7xl gap-10 px-6 py-14 md:grid-cols-3">
 
