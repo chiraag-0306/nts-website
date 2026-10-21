@@ -1,3 +1,9 @@
+"use client";
+
+import { useState, type FormEvent } from "react";
+
+
+
 type ProductIconName = "drives" | "automation" | "switchgear" | "motors" | "sensors" | "spares";
 
 function ProductIcon({ name }: { name: ProductIconName }) {
@@ -18,6 +24,66 @@ function ProductIcon({ name }: { name: ProductIconName }) {
 }
 
 export default function Home() {
+    const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formMessage, setFormMessage] = useState("");
+  const [formMessageType, setFormMessageType] =
+    useState<"success" | "error" | null>(null);
+
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const form = event.currentTarget;
+    setIsSubmitting(true);
+    setFormMessage("");
+    setFormMessageType(null);
+
+    const formData = new FormData(form);
+
+    const inquiry = {
+      name: String(formData.get("name") ?? "").trim(),
+      email: String(formData.get("email") ?? "").trim(),
+      phone: String(formData.get("phone") ?? "").trim(),
+      requirement: String(formData.get("requirement") ?? "").trim(),
+    };
+
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/inquiries",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(inquiry),
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Unable to submit your enquiry."
+        );
+      }
+
+      setFormMessage(
+        "Thank you! Your enquiry has been submitted successfully."
+      );
+      setFormMessageType("success");
+      form.reset();
+    } catch (error) {
+      console.error("Enquiry submission error:", error);
+
+      setFormMessage(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again."
+      );
+      setFormMessageType("error");
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
   const products = [
     {
       icon: "drives" as const,
@@ -716,7 +782,7 @@ export default function Home() {
           can get back to you.
         </p>
 
-        <form className="mt-8 space-y-5">
+        <form onSubmit={handleSubmit} className="mt-8 space-y-5">
 
           <div>
             <label
@@ -798,11 +864,26 @@ export default function Home() {
 
 
           <button
-            type="submit"
-            className="w-full rounded-lg bg-black px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-gray-800"
-          >
-            Send Enquiry
-          </button>
+  type="submit"
+  disabled={isSubmitting}
+  className="w-full rounded-lg bg-black px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
+>
+  {isSubmitting ? "Submitting..." : "Send Enquiry"}
+</button>
+
+{formMessage && (
+  <p
+    role="status"
+    aria-live="polite"
+    className={`text-sm ${
+      formMessageType === "success"
+        ? "text-green-700"
+        : "text-red-600"
+    }`}
+  >
+    {formMessage}
+  </p>
+)}
 
         </form>
 
