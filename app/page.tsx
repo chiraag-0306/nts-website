@@ -708,6 +708,8 @@ export default function Home() {
         </div>
 
       </div>
+      <div className="mt-16 h-px w-full bg-white/10" />
+      
 
     </div>
 
@@ -767,7 +769,7 @@ export default function Home() {
           </div>
 
         </div>
-      </div>
+    </div>
 
 
       {/* Contact Form */}
@@ -818,7 +820,6 @@ export default function Home() {
                 name="email"
                 type="email"
                 placeholder="you@company.com"
-                required
                 className="mt-2 w-full rounded-lg border border-gray-200 bg-gray-50 px-4 py-3 text-sm outline-none transition focus:border-black focus:bg-white"
               />
             </div>
