@@ -214,7 +214,7 @@ export default function Home() {
             </a>
             <a
               href="#contact"
-              className="rounded-lg bg-black px-5 py-2.5 text-white transition hover:bg-nts-dark-green"
+              className="rounded-lg bg-nts-green px-5 py-2.5 text-white transition hover:bg-nts-dark-green"
             >
               Contact Us
             </a>
@@ -718,7 +718,7 @@ export default function Home() {
       {/* ================= CONTACT ================= */}
 <section
   id="contact"
-  className="bg-black py-24 text-white"
+  className="bg-nts-deep py-24 text-white"
 >
   <div className="mx-auto max-w-7xl px-6">
 
@@ -866,7 +866,7 @@ export default function Home() {
           <button
   type="submit"
   disabled={isSubmitting}
-  className="w-full rounded-lg bg-black px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-gray-800 disabled:cursor-not-allowed disabled:opacity-60"
+  className="w-full rounded-lg bg-nts-green px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-nts-dark-green disabled:cursor-not-allowed disabled:opacity-60"
 >
   {isSubmitting ? "Submitting..." : "Send Enquiry"}
 </button>
